@@ -30,10 +30,10 @@ const PINS = {
   leo:   {alias:'Quad Drifter', initials:'QD', gender:'Male', level:'3rd Year', faculty:'Engineering', activity:'chill', xPct:0.64, yPct:0.52, time:'45 min'}
 };
 const HISTORY = {
-  priya: {name:'Priya Kapoor', initials:'PK', level:'1st Year', gender:'Female', faculty:'Business', activity:'study', meetup:'Studying · Jul 18 · Library Courtyard'},
-  sam: {name:'Sam Taylor', initials:'ST', level:'2nd Year', gender:'Non-binary', faculty:'Science', activity:'food', meetup:'Food · Jul 14 · Campus Cafe'},
-  leo: {name:'Leo Martinez', initials:'LM', level:'3rd Year', gender:'Male', faculty:'Engineering', activity:'sports', meetup:'Sports · Jul 9 · Court 2'},
-  nadia: {name:'Nadia Okafor', initials:'NO', level:'Postgrad', gender:'Female', faculty:'Design & Architecture', activity:'chill', meetup:'Chill · Jul 3 · Quad Lawn'}
+  priya: {name:'Priya Kapoor', initials:'PK', level:'1st Year', gender:'Female', faculty:'Business', activity:'study', date:'Jul 18', location:'Library Courtyard', meetup:'Studying · Jul 18 · Library Courtyard'},
+  sam: {name:'Sam Taylor', initials:'ST', level:'2nd Year', gender:'Non-binary', faculty:'Science', activity:'food', date:'Jul 14', location:'Campus Cafe', meetup:'Food · Jul 14 · Campus Cafe'},
+  leo: {name:'Leo Martinez', initials:'LM', level:'3rd Year', gender:'Male', faculty:'Engineering', activity:'sports', date:'Jul 9', location:'Court 2', meetup:'Sports · Jul 9 · Court 2'},
+  nadia: {name:'Nadia Okafor', initials:'NO', level:'Postgrad', gender:'Female', faculty:'Design & Architecture', activity:'chill', date:'Jul 3', location:'Quad Lawn', meetup:'Chill · Jul 3 · Quad Lawn'}
 };
 
 let state = { activity:'study', time:'Free', defaultActivity:'study', defaultTime:'Free', editing:false, activePin:null, historyPerson:null, theme:'light' };
@@ -195,7 +195,8 @@ function openHistoryDetail(id){
   document.getElementById('hd-avatar').style.background = activity.color;
   document.getElementById('hd-avatar').textContent = person.initials;
   document.getElementById('hd-name').textContent = person.name;
-  document.getElementById('hd-meetup').textContent = person.meetup;
+  document.getElementById('hd-meetup').textContent = person.date;
+  document.getElementById('hd-location').textContent = person.location;
   document.getElementById('hd-level').textContent = person.level;
   document.getElementById('hd-gender').textContent = person.gender;
   document.getElementById('hd-faculty').textContent = person.faculty;
