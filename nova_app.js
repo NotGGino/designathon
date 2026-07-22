@@ -25,15 +25,15 @@ const ACTIVITY = {
   food:   {label:'Grabbing food',   color:'#E1CC6C', emoji:'🍴'}
 };
 const PINS = {
-  priya: {alias:'Bookish Comet', initials:'BC', gender:'Woman', level:'1st Year', faculty:'Business', activity:'study', xPct:0.20, yPct:0.38, time:'Free'},
+  priya: {alias:'Bookish Comet', initials:'BC', gender:'Female', level:'1st Year', faculty:'Business', activity:'study', xPct:0.20, yPct:0.38, time:'Free'},
   sam:   {alias:'Food Rover', initials:'FR', gender:'Non-binary', level:'2nd Year', faculty:'Science', activity:'food', xPct:0.74, yPct:0.30, time:'30 min'},
-  leo:   {alias:'Quad Drifter', initials:'QD', gender:'Man', level:'3rd Year', faculty:'Engineering', activity:'chill', xPct:0.64, yPct:0.52, time:'45 min'}
+  leo:   {alias:'Quad Drifter', initials:'QD', gender:'Male', level:'3rd Year', faculty:'Engineering', activity:'chill', xPct:0.64, yPct:0.52, time:'45 min'}
 };
 const HISTORY = {
-  priya: {name:'Priya Kapoor', initials:'PK', level:'1st Year', gender:'Woman', faculty:'Business', activity:'study', meetup:'Studying · Jul 18 · Library Courtyard'},
+  priya: {name:'Priya Kapoor', initials:'PK', level:'1st Year', gender:'Female', faculty:'Business', activity:'study', meetup:'Studying · Jul 18 · Library Courtyard'},
   sam: {name:'Sam Taylor', initials:'ST', level:'2nd Year', gender:'Non-binary', faculty:'Science', activity:'food', meetup:'Food · Jul 14 · Campus Cafe'},
-  leo: {name:'Leo Martinez', initials:'LM', level:'3rd Year', gender:'Man', faculty:'Engineering', activity:'sports', meetup:'Sports · Jul 9 · Court 2'},
-  nadia: {name:'Nadia Okafor', initials:'NO', level:'Postgrad', gender:'Woman', faculty:'Design & Architecture', activity:'chill', meetup:'Chill · Jul 3 · Quad Lawn'}
+  leo: {name:'Leo Martinez', initials:'LM', level:'3rd Year', gender:'Male', faculty:'Engineering', activity:'sports', meetup:'Sports · Jul 9 · Court 2'},
+  nadia: {name:'Nadia Okafor', initials:'NO', level:'Postgrad', gender:'Female', faculty:'Design & Architecture', activity:'chill', meetup:'Chill · Jul 3 · Quad Lawn'}
 };
 
 let state = { activity:'study', time:'Free', defaultActivity:'study', defaultTime:'Free', editing:false, activePin:null, historyPerson:null, theme:'light' };
