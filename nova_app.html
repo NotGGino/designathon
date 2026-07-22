@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="nova_app.css">
+
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= HOME ================= -->
+  <div class="view" id="view-home">
+    <div class="map-wrap">
+      <div id="uts-map" aria-label="Map of the UTS campus in Sydney"></div>
+      <svg viewBox="0 0 460 900" preserveAspectRatio="xMidYMid slice">
+        <path id="route-path-glow" class="route-line-glow" d="" stroke="#4B8A5A"/>
+        <path id="route-path" class="route-line" d="" stroke="#4B8A5A"/>
+      </svg>
+    </div>
+
+    <div class="pulse-dot" style="left:48%; top:62%;"></div>
+
+    <button class="avail-circle" style="left:20%; top:38%; background:#C1663D;" onclick="openPin(event,'priya')" aria-label="Open Bookish Comet">📖</button>
+    <button class="avail-circle" style="left:74%; top:30%; background:#E1CC6C;" onclick="openPin(event,'sam')" aria-label="Open Food Rover">🍴</button>
+    <button class="avail-circle" style="left:64%; top:52%; background:#4B8A5A;" onclick="openPin(event,'leo')" aria-label="Open Quad Drifter">🌿</button>
+
+    <div class="home-topbar">
+      <div class="topbar-left">
+        <button class="pill" id="avail-pill" onclick="toggleSheet('availability')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="18" height="12" rx="2"/><path d="M22 10v4M5 9h10v6H5z" fill="currentColor" stroke="none"/></svg>
+          <span id="avail-pill-text">Wanderer · 82%</span>
+        </button>
+        <button class="pill" onclick="toggleSheet('filter')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <span>Visibility</span>
+        </button>
+      </div>
+      <button class="icon-btn settingsbtn" onclick="goTo('settings')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFCF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+      </button>
+    </div>
+
+    <!-- dim overlay for sheets -->
+    <div class="dim" id="dim" onclick="closeSheets()"></div>
+
+    <!-- wanderer sheet -->
+    <div class="topsheet" id="sheet-availability">
+      <h3>Customise your wanderer</h3>
+
+      <div class="time-label" style="margin-top:0;">Activity mode</div>
+      <div class="activity-grid">
+        <button class="activity-opt selected" data-act="study" style="background:#C1663D;" onclick="selectActivity(this,'study')"><span class="emoji">📖</span>Study</button>
+        <button class="activity-opt" data-act="sports" style="background:#5C85B3;" onclick="selectActivity(this,'sports')"><span class="emoji">🏀</span>Sports</button>
+        <button class="activity-opt" data-act="chill" style="background:#4B8A5A;" onclick="selectActivity(this,'chill')"><span class="emoji">🌿</span>Chill</button>
+        <button class="activity-opt" data-act="food" style="background:#E1CC6C; color:#282320;" onclick="selectActivity(this,'food')"><span class="emoji">🍴</span>Food</button>
+      </div>
+
+      <div class="time-label">How free are you</div>
+      <div class="avail-row">
+        <button class="avail-chip active" onclick="selectTime(this,'Free')">Free</button>
+        <button class="avail-chip" onclick="selectTime(this,'15m')">15m</button>
+        <button class="avail-chip" onclick="selectTime(this,'30m')">30m</button>
+        <button class="avail-chip" onclick="selectTime(this,'1h')">1h</button>
+        <button class="avail-chip" onclick="selectTime(this,'Custom')">+ set</button>
+      </div>
+
+      <button class="default-btn" onclick="setDefaultMode()">Set default</button>
+    </div>
+
+    <!-- visibility sheet -->
+    <div class="topsheet" id="sheet-filter">
+      <h3>Visibility</h3>
+      <p class="visibility-note">Choose who you can see and meet on the map. Only people matching these choices can see your location too.</p>
+      <div class="filter-group">
+        <h4>Current study level</h4>
+        <div class="chips">
+          <button class="chip on" onclick="toggleChip(this)">1st Year</button>
+          <button class="chip on" onclick="toggleChip(this)">2nd Year</button>
+          <button class="chip" onclick="toggleChip(this)">3rd Year</button>
+          <button class="chip" onclick="toggleChip(this)">Postgrad</button>
+          <button class="chip" onclick="toggleChip(this)">Exchange</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>Faculty studying</h4>
+        <div class="chips">
+          <button class="chip on" onclick="toggleChip(this)">Design &amp; Arch</button>
+          <button class="chip" onclick="toggleChip(this)">Business</button>
+          <button class="chip" onclick="toggleChip(this)">Engineering</button>
+          <button class="chip" onclick="toggleChip(this)">Science</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>Gender</h4>
+        <div class="chips">
+          <button class="chip" onclick="toggleChip(this)">Woman</button>
+          <button class="chip on" onclick="toggleChip(this)">Man</button>
+          <button class="chip" onclick="toggleChip(this)">Non-binary</button>
+          <button class="chip" onclick="toggleChip(this)">Everyone</button>
+        </div>
+      </div>
+      <button class="filter-apply" onclick="applyFilters()">Update visibility</button>
+    </div>
+
+    <!-- pin popup -->
+    <div class="pin-popup" id="pin-popup">
+      <div class="tag" id="pp-tag"></div>
+      <div class="name" id="pp-name"></div>
+      <div class="meta" id="pp-meta1"></div>
+      <div class="meta last" id="pp-meta2"></div>
+      <button class="wander-btn" id="pp-wander" onclick="wander()">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 5c1 4 3 6 7 7-4 1-6 3-7 7-1-4-3-6-7-7 4-1 6-3 7-7z" fill="#FFFCF5"/></svg>
+        Wander
+      </button>
+    </div>
+
+    <!-- route sheet -->
+    <div class="route-sheet" id="route-sheet">
+      <div class="rs-top">
+        <div class="grabber"></div>
+        <button class="rs-close" onclick="cancelWander()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#282320" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="route-person">
+        <div class="route-avatar" id="rs-avatar"></div>
+        <div>
+          <div class="route-name" id="rs-name"></div>
+          <div class="route-meta" id="rs-meta"></div>
+        </div>
+      </div>
+      <div class="route-stats">
+        <div class="stat-box"><div class="num">180m</div><div class="lbl">Distance</div></div>
+        <div class="stat-box"><div class="num">3 min</div><div class="lbl">Walk</div></div>
+        <div class="stat-box" id="rs-timeleft"><div class="num">45m</div><div class="lbl">Left free</div></div>
+      </div>
+      <button class="wander-btn" id="rs-wander-btn" onclick="showToast('Nice — say hi 👋')">Wandering toward them</button>
+    </div>
+
+  </div>
+
+  <!-- ================= SETTINGS ================= -->
+  <div class="view hidden" id="view-settings">
+    <div class="settings-scroll">
+      <div class="settings-header">
+        <button class="back" onclick="goTo('home')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#282320" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <h2>Profile &amp; settings</h2>
+      </div>
+
+      <div class="meetup-ring-wrap">
+        <div class="meetup-ring">
+          <svg viewBox="0 0 330 205" role="img" aria-label="12 meetups: Study 5, Sports 3, Chill 2, Food 2">
+            <g transform="rotate(-90 165 102.5)">
+              <circle cx="165" cy="102.5" r="56" fill="none" stroke="var(--ink-100)" stroke-width="12"/>
+              <circle cx="165" cy="102.5" r="56" fill="none" stroke="#C1663D" stroke-width="12" stroke-dasharray="140 352" stroke-linecap="round"/>
+              <circle cx="165" cy="102.5" r="56" fill="none" stroke="#5C85B3" stroke-width="12" stroke-dasharray="88 352" stroke-dashoffset="-140" stroke-linecap="round"/>
+              <circle cx="165" cy="102.5" r="56" fill="none" stroke="#4B8A5A" stroke-width="12" stroke-dasharray="70 352" stroke-dashoffset="-228" stroke-linecap="round"/>
+              <circle cx="165" cy="102.5" r="56" fill="none" stroke="#E1CC6C" stroke-width="12" stroke-dasharray="54 352" stroke-dashoffset="-298" stroke-linecap="round"/>
+            </g>
+            <path class="ring-callout" d="M207 68 L236 42 L250 42" stroke="#C1663D"/>
+            <path class="ring-callout" d="M212 132 L240 158 L250 158" stroke="#5C85B3"/>
+            <path class="ring-callout" d="M123 136 L94 166 L80 166" stroke="#4B8A5A"/>
+            <path class="ring-callout" d="M125 63 L94 35 L80 35" stroke="#E1CC6C"/>
+          </svg>
+          <div class="ring-label ring-label-study"><span class="activity-name">Study</span><span class="activity-count">5</span></div>
+          <div class="ring-label ring-label-sports"><span class="activity-name">Sports</span><span class="activity-count">3</span></div>
+          <div class="ring-label ring-label-chill"><span class="activity-name">Chill</span><span class="activity-count">2</span></div>
+          <div class="ring-label ring-label-food"><span class="activity-name">Food</span><span class="activity-count">2</span></div>
+          <div class="ring-center"><div class="num">12</div><div class="lbl">Meetups</div></div>
+        </div>
+        <div class="profile-name-big">Ava Chen</div>
+      </div>
+
+      <div id="detail-fields">
+        <div class="detail-simple" data-field="level"><span>Study level</span><b>2nd Year</b></div>
+        <div class="detail-simple" data-field="faculty"><span>Faculty</span><b>Design &amp; Architecture</b></div>
+        <div class="detail-simple" data-field="gender"><span>Gender</span><b>Woman</b></div>
+      </div>
+      <button class="edit-all-btn" id="edit-btn" onclick="toggleEdit()">Edit profile details</button>
+
+      <div class="section-title">Appearance</div>
+      <div class="theme-toggle" aria-label="App theme">
+        <button class="theme-option active" id="theme-light" onclick="setTheme('light')">☀ Light</button>
+        <button class="theme-option" id="theme-dark" onclick="setTheme('dark')">◐ Dark</button>
+      </div>
+
+      <div class="section-title">History</div>
+      <button class="history-btn" onclick="goTo('history')">
+        View all past meetups
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#282320" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      <div class="section-title">Account</div>
+      <button class="row-item" onclick="showToast('Blocked users (demo)')">Blocked users <span class="chev">›</span></button>
+
+      <div class="section-title">Support &amp; community</div>
+      <button class="row-item" onclick="showToast('Opening shop (demo)')">Shop <span class="chev">›</span></button>
+      <button class="row-item" onclick="showToast('Thanks for the feedback (demo)')">Feedback &amp; suggestions <span class="chev">›</span></button>
+
+      <div class="section-title">Help &amp; legal</div>
+      <button class="row-item" onclick="showToast('Opening support site (demo)')">Support site / FAQ <span class="chev">›</span></button>
+      <button class="row-item" onclick="showToast('Opening terms (demo)')">Terms of service <span class="chev">›</span></button>
+      <button class="row-item" onclick="showToast('Opening privacy policy (demo)')">Privacy policy <span class="chev">›</span></button>
+
+      <div class="danger-zone">
+        <button class="btn-outline" onclick="signOut()">Sign out</button>
+        <button class="btn-text-danger" onclick="deleteAccount()">Delete account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HISTORY ================= -->
+  <div class="view hidden" id="view-history">
+    <div class="settings-scroll">
+      <div class="settings-header">
+        <button class="back" onclick="goTo('settings')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#282320" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <h2>Your meetups</h2>
+      </div>
+
+      <button class="hist-item" onclick="openHistoryDetail('priya')">
+        <div class="hist-tag" style="background:#C1663D;">📖</div>
+        <div><div class="hist-title">Studied with Priya</div><div class="hist-sub">JUL 18 · LIBRARY COURTYARD</div></div>
+        <span class="hist-chev">›</span>
+      </button>
+      <button class="hist-item" onclick="openHistoryDetail('sam')">
+        <div class="hist-tag" style="background:#E1CC6C;">🍴</div>
+        <div><div class="hist-title">Food with Sam</div><div class="hist-sub">JUL 14 · CAMPUS CAFE</div></div>
+        <span class="hist-chev">›</span>
+      </button>
+      <button class="hist-item" onclick="openHistoryDetail('leo')">
+        <div class="hist-tag" style="background:#5C85B3;">🏀</div>
+        <div><div class="hist-title">Pickup game with Leo</div><div class="hist-sub">JUL 9 · COURT 2</div></div>
+        <span class="hist-chev">›</span>
+      </button>
+      <button class="hist-item" onclick="openHistoryDetail('nadia')">
+        <div class="hist-tag" style="background:#4B8A5A;">🌿</div>
+        <div><div class="hist-title">Chilled with Nadia</div><div class="hist-sub">JUL 3 · QUAD LAWN</div></div>
+        <span class="hist-chev">›</span>
+      </button>
+    </div>
+
+    <div class="history-detail" id="history-detail">
+      <div class="settings-header">
+        <button class="back" onclick="closeHistoryDetail()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#282320" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <h2>Meetup details</h2>
+      </div>
+      <div class="detail-hero">
+        <div class="detail-avatar" id="hd-avatar"></div>
+        <div><div class="detail-person-name" id="hd-name"></div><div class="detail-meetup" id="hd-meetup"></div></div>
+      </div>
+      <div class="detail-simple"><span>Study level</span><b id="hd-level"></b></div>
+      <div class="detail-simple"><span>Gender</span><b id="hd-gender"></b></div>
+      <div class="detail-simple"><span>Faculty</span><b id="hd-faculty"></b></div>
+      <div class="detail-actions">
+        <button class="report-action" onclick="reportHistoryPerson()">Report person</button>
+        <button class="block-action" onclick="blockHistoryPerson()">Block person</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="nova_app.js"></script>
+
+</body>
+</html>
